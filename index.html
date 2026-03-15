@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de Pessoas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Painel de exames pessoais</p>
+          <h1>Controle medico</h1>
+          <p class="subtitle">
+            Controle simples e rapido para cadastro de pacientes e historico de doenças
+            previas.
+          </p>
+          <div class="status" id="apiStatus">Conectando a API...</div>
+        </div>
+        <div class="hero-card">
+          <div class="stat">
+            <span>Total cadastrados</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>URL da API</span>
+            <strong id="apiUrl">http://127.0.0.1:8000</strong>
+          </div>
+          <div class="stat">
+            <span>Atualização</span>
+            <strong id="lastSync">�</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Cadastro / Edição</h2>
+            <p>Preencha os dados do paciente para criar ou atualizar o registro.</p>
+          </div>
+          <form id="pessoaForm" class="form">
+            <label>
+              Nome completo
+              <input type="text" name="nome" placeholder="Ex: Ana Souza" required />
+            </label>
+            <label>
+              Idade
+              <input type="number" name="idade" min="0" max="130" placeholder="Ex: 34" required />
+            </label>
+            <label class="toggle">
+              <span>Possui doença prévia</span>
+              <input type="checkbox" name="doenca_previa" />
+              <span class="toggle-ui"></span>
+            </label>
+            <div class="form-actions">
+              <button type="submit" id="submitBtn">Cadastrar</button>
+              <button type="button" class="ghost" id="cancelBtn" hidden>Cancelar edição</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Pacientes</h2>
+            <p>Gerencie os registros existentes com rapidez.</p>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="Buscar por nome" />
+            <button type="button" class="ghost" id="refreshBtn">Atualizar</button>
+          </div>
+          <div id="lista" class="list"></div>
+          <p id="emptyState" class="empty" hidden>Nenhum paciente cadastrado ainda.</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="pessoaTemplate">
+      <article class="list-item">
+        <div>
+          <h3 data-field="nome"></h3>
+          <p class="meta">
+            <span data-field="idade"></span>
+            <span class="dot">�</span>
+            <span data-field="doenca"></span>
+          </p>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost" data-action="edit">Editar</button>
+          <button type="button" class="danger" data-action="delete">Remover</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
